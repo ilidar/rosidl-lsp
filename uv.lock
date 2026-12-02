@@ -167,7 +167,6 @@ wheels = [
 
 [[package]]
 name = "rosidl-lsp"
-version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "lsprotocol" },
@@ -193,7 +192,7 @@ requires-dist = [
     { name = "pytest-lsp", marker = "extra == 'dev'", specifier = ">=1" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.11" },
     { name = "tree-sitter", specifier = ">=0.25,<0.27" },
-    { name = "tree-sitter-rosidl", directory = "../tree-sitter-rosidl" },
+    { name = "tree-sitter-rosidl", git = "https://github.com/ilidar/tree-sitter-rosidl.git" },
 ]
 provides-extras = ["dev"]
 
@@ -345,11 +344,10 @@ wheels = [
 [[package]]
 name = "tree-sitter-rosidl"
 version = "0.1.0"
-source = { directory = "../tree-sitter-rosidl" }
-
-[package.metadata]
-requires-dist = [{ name = "tree-sitter", marker = "extra == 'core'", specifier = ">=0.25,<0.27" }]
-provides-extras = ["core"]
+source = { git = "https://github.com/ilidar/tree-sitter-rosidl.git#52bf007e5fec580b992b5aea23690201b9620621" }
+dependencies = [
+    { name = "tree-sitter" },
+]
 
 [[package]]
 name = "typing-extensions"
