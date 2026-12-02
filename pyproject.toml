@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rosidl-lsp"
+dynamic = ["version"]
+description = "Language server for ROS interface definitions"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pygls>=2.1,<3",
+    "lsprotocol>=2025.0.0",
+    "tree-sitter>=0.25,<0.27",
+    "tree-sitter-rosidl @ git+https://github.com/ilidar/tree-sitter-rosidl.git",
+]
+
+[project.scripts]
+rosidl-lsp = "rosidl_lsp.server:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.25", "pytest-lsp>=1", "ruff>=0.11"]
+
+[tool.setuptools.dynamic]
+version = {attr = "rosidl_lsp.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.ruff]
+line-length = 99
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"
